@@ -27,12 +27,12 @@ export function authenticate(req: Request, _res: Response, next: NextFunction) {
   const token = header.slice(7);
 
   try {
-    const payload = jwt.verify(token, env.jwtSecret) as jwt.JwtPayload;
+    const payload = jwt.verify(token, env.jwtSecret, { algorithms: ["HS256"] }) as jwt.JwtPayload;
 
     const id = Number(payload.sub);
     const tipo = payload.tipo as TipoUsuario;
 
-    if (!id || !["GERENTE", "VETERINARIO"].includes(tipo)) {
+    if (!Number.isInteger(id) || id <= 0 || !["GERENTE", "VETERINARIO"].includes(tipo)) {
       return next(new AppError(401, "Token inválido."));
     }
 
