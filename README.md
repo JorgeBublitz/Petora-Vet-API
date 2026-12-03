@@ -1,6 +1,6 @@
 # API Petora
 
-[![CI](https://github.com/JorgeBublitz/ApiPetora/actions/workflows/ci.yml/badge.svg)](https://github.com/JorgeBublitz/ApiPetora/actions/workflows/ci.yml)
+[![CI](https://github.com/JorgeBublitz/petora-vet-api/actions/workflows/ci.yml/badge.svg)](https://github.com/JorgeBublitz/petora-vet-api/actions/workflows/ci.yml)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma-4169E1?logo=postgresql&logoColor=white)
@@ -77,7 +77,7 @@ curl http://localhost:3000/api/pet -H "Authorization: Bearer <token>"
 **Pré-requisitos:** Node.js 20 ou superior e um PostgreSQL acessível.
 
 ```bash
-git clone https://github.com/JorgeBublitz/ApiPetora.git
+git clone https://github.com/JorgeBublitz/petora-vet-api.git
 cd ApiPetora
 npm install
 cp .env.example .env         # preencha DATABASE_URL e JWT_SECRET
@@ -120,3 +120,11 @@ src/
 ## Licença
 
 MIT
+
+## Execução com Docker Compose
+
+Sobe a API e o PostgreSQL 17 com migrations automáticas em um único comando:
+
+```bash
+docker compose up --build
+```
