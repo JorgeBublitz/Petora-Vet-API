@@ -1,3 +1,5 @@
+﻿<p align="center"><img src="./assets/banner.svg" alt="Petora Vet API — Veterinary Clinic & Petshop" width="100%" /></p>
+
 <div align="center">
 
 # Petora Vet API
@@ -128,3 +130,4 @@ npm run dev
 ---
 
 Desenvolvido por Jorge Bublitz
+
