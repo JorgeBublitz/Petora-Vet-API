@@ -20,6 +20,11 @@ export class AppError extends Error {
 function getPrismaErrorInfo(err: unknown, method: string): { status: number; message: string } | null {
   if (typeof err !== "object" || err === null) return null;
   const code = (err as { code?: string }).code;
+  const msg = err instanceof Error ? err.message : "";
+
+  if (method === "DELETE" && (code === "P2003" || msg.includes('code: "23001"'))) {
+    return { status: 409, message: "O registro possui outros registros vinculados e não pode ser removido." };
+  }
 
   switch (code) {
     case "P2002":
@@ -27,10 +32,6 @@ function getPrismaErrorInfo(err: unknown, method: string): { status: number; mes
     case "P2025":
       return { status: 404, message: "Registro não encontrado para essa operação." };
     case "P2003":
-      // Em DELETE, a violação de chave estrangeira significa que há registros vinculados
-      if (method === "DELETE") {
-        return { status: 409, message: "O registro possui outros registros vinculados e não pode ser removido." };
-      }
       return { status: 400, message: "Registro relacionado não existe. Verifique os IDs informados." };
     default:
       return null;
